@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Önskelista</title>
+  <meta name="description" content="En enkel önskelista med prylar, priser och länkar.">
+  <style>
+    :root {
+      --bg: #140a0c;
+      --card: #1f1214;
+      --border: #3d2327;
+      --text: #f7efe9;
+      --muted: #cdb8b1;
+      --accent: #ff5a5f;
+      --accent-2: #3ecf8e;
+      --warn: #ffd166;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 10% -10%, rgba(255, 90, 95, 0.22), transparent 60%),
+        radial-gradient(800px 500px at 110% 10%, rgba(62, 207, 142, 0.16), transparent 60%),
+        var(--bg);
+      line-height: 1.55;
+    }
+
+    main {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 64px 20px 80px;
+    }
+
+    header { margin-bottom: 44px; text-align: center; }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(2.2rem, 5vw, 3.2rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    header p { margin: 0; color: var(--muted); }
+
+    ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 18px;
+    }
+
+    li {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px 24px 84px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    li:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 90, 95, 0.55);
+      box-shadow: 0 12px 30px -12px rgba(255, 90, 95, 0.35);
+    }
+
+    .num {
+      position: absolute;
+      left: 24px;
+      top: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      color: #0f1117;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+      letter-spacing: -0.01em;
+    }
+
+    .price {
+      display: inline-block;
+      margin: 0 0 12px;
+      padding: 3px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-2);
+      background: rgba(62, 207, 142, 0.14);
+    }
+
+    p { margin: 0 0 12px; color: var(--text); opacity: 0.9; }
+
+    .note {
+      margin: 0 0 12px;
+      padding: 10px 14px;
+      border-left: 3px solid var(--warn);
+      background: rgba(255, 184, 107, 0.08);
+      border-radius: 8px;
+      color: var(--warn);
+      font-size: 0.95rem;
+    }
+
+    .low { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; margin: 0 0 8px; }
+
+    ul.links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+    }
+
+    ul.links li {
+      padding: 0;
+      background: none;
+      border: none;
+      box-shadow: none;
+      transform: none;
+    }
+
+    ul.links a {
+      display: inline-block;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      color: var(--text);
+      text-decoration: none;
+      background: #1f2330;
+      border: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+
+    ul.links a:hover { background: #283043; }
+
+    a { color: var(--accent); }
+
+    footer {
+      margin-top: 48px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 560px) {
+      li { padding: 22px 20px 22px 20px; }
+      .num { position: static; margin-bottom: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Önskelista</h1>
+      <p>Prylar jag funderar på, med priser och länkar.</p>
+    </header>
+
+    <ol>
+      <li>
+        <span class="num">1</span>
+        <h2>Intel Core i7-14700K</h2>
+        <span class="price">Högst prio · 3 790 kr · Inet har rea</span>
+        <p>Mycket snabbare CPU. Både för gaming, programmering <strong>och</strong> reverse engineering (decompiling).</p>
+        <p>Behövs termisk pasta om kylaren inte redan har pasta påsatt. Kolla i kylarens beskrivning.</p>
+        <ul class="links">
+          <li><a href="https://www.inet.se/produkt/5306347/intel-core-i7-14700k-3-4-ghz-61mb" target="_blank" rel="noopener">Se CPU på Inet</a></li>
+          <li><a href="https://www.inet.se/produkt/5320948/arctic-kylpasta-mx-4-4g" target="_blank" rel="noopener">Arctic MX-4 pasta, 100 kr</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="num">2</span>
+        <h2>2 kit RGB-fläktar</h2>
+        <span class="price">1 179–1 199 kr</span>
+        <p class="low">Låg prio, men hade varit snällt</p>
+        <p>Mest för estetiken, så de ska se vackrare ut.</p>
+        <p class="note">Det <strong>måste</strong> vara "REVERSE", annars kommer luften ut åt fel håll!</p>
+        <ul class="links">
+          <li><a href="https://www.inet.se/produkt/5326074/lian-li-uni-fan-sl-inf-flex-120-reversed-svart-3-pack" target="_blank" rel="noopener">Lian Li Uni Fan SL-INF Flex 120 Reversed · 1 199 kr</a></li>
+          <li><a href="https://www.inet.se/produkt/5325423/lian-li-uni-fan-sl120-wireless-lcd-reverse-svart-3-pack" target="_blank" rel="noopener">Lian Li Uni Fan SL120 Wireless LCD Reverse · 1 179 kr</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="num">3</span>
+        <h2>MOZA R5 (alternativt R3)</h2>
+        <span class="price">R5 Pro 4 649 kr · R3 3 489 kr</span>
+        <p>R5 Pro är mycket mer prisvärd. R3 är mycket sämre, och för priset är den en scam. Den borde kosta ungefär 2 000 kr.</p>
+        <ul class="links">
+          <li><a href="https://www.inet.se/produkt/6613265/moza-r5-pro-racing-simulator-bundle" target="_blank" rel="noopener">MOZA R5 Pro · 4 649 kr</a></li>
+          <li><a href="https://www.inet.se/produkt/6612680/moza-r3-racing-simulator-pc-r3-base-es-wheel" target="_blank" rel="noopener">MOZA R3 · 3 489 kr</a></li>
+        </ul>
+      </li>
+
+      <li>
+        <span class="num">4</span>
+        <h2>Samsung Galaxy Watch8 (44 mm), BT, grafitgrå</h2>
+        <span class="price">1 990 kr · 50% rea</span>
+        <p>Helst vill jag ha Classic, men den kostar nästan 4 gånger mer för nästan samma funktioner. Den här är något jag redan har på mig ungefär dygnet runt, och min nuvarande är från 2023.</p>
+        <ul class="links">
+          <li><a href="https://www.inet.se/produkt/6612486/samsung-galaxy-watch8-44mm-bt-grafitgra" target="_blank" rel="noopener">Se produkten på Inet</a></li>
+        </ul>
+      </li>
+    </ol>
+
+    <footer>🎄 God jul 🎄 · Uppdaterad 2026</footer>
+  </main>
+</body>
+</html>
